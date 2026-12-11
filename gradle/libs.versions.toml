@@ -15,8 +15,8 @@ coil3 = "3.0.4"
 androidx-fragment = "1.5.1"
 androidx-navigation-forSdk = "2.3.0"
 androidx-activityCompose = "1.13.0"
-datadog-android = "3.16.0"
-datadog-ios = "3.21.0"
+datadog-android = "3.17.0"
+datadog-ios = "3.23.0"
 # Compose Multiplatform, used by the Compose sample apps. Kotlin/Native libraries can't be consumed by an older compiler
 # than the one they were built with, so it must be built with the Kotlin version above or older (1.11+ uses 2.3).
 composeMultiplatform = "1.10.3"
