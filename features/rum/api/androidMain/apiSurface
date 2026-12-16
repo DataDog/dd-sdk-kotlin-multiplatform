@@ -27,9 +27,6 @@ class com.datadog.kmp.rum.tracking.ActivityViewTrackingStrategy : ViewTrackingSt
   constructor(Boolean, ComponentPredicate<android.app.Activity> = AcceptAllActivities())
   override fun register(android.content.Context)
   override fun unregister(android.content.Context?)
-interface com.datadog.kmp.rum.tracking.ComponentPredicate<T>
-  fun accept(T): Boolean
-  fun getViewName(T): String?
 class com.datadog.kmp.rum.tracking.FragmentViewTrackingStrategy : ViewTrackingStrategy
   constructor(Boolean, ComponentPredicate<androidx.fragment.app.Fragment> = AcceptAllSupportFragments(), ComponentPredicate<android.app.Fragment> = AcceptAllDefaultFragments())
   override fun register(android.content.Context)

@@ -151,7 +151,9 @@ val publishableProjects = listOf(
     projects.features.sessionReplay,
     projects.integrations.ktor,
     projects.integrations.ktor3,
-    projects.integrations.coil3
+    projects.integrations.coil3,
+    projects.integrations.composeNavigation,
+    projects.integrations.composeNavigation3
 )
 
 // will cover Android-specific tests + tests from common source set
@@ -179,7 +181,9 @@ val tvosUnitTestAllTask = tasks.register("tvosUnitTestAll") {
             it.targetProjectIdentity.buildTreePath.asString() !in setOf(
                 ":features:session-replay",
                 ":features:webview",
-                ":integrations:coil3"
+                ":integrations:coil3",
+                ":integrations:compose-navigation",
+                ":integrations:compose-navigation3"
             )
         }
         .map { "${it.targetProjectIdentity.buildTreePath.asString()}:tvosSimulatorArm64Test" }

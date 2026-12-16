@@ -6,28 +6,28 @@
 
 package com.datadog.kmp.sample.ui
 
-import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation3.runtime.NavEntry
+import androidx.navigation3.ui.NavDisplay
 import com.datadog.kmp.sample.PlatformActions
 import com.datadog.kmp.sample.SampleScreen
-import com.datadog.kmp.sample.addViewOpenedAtAttribute
 
 /**
  * Root of the sample application UI, shared between Android and iOS.
@@ -37,72 +37,62 @@ import com.datadog.kmp.sample.addViewOpenedAtAttribute
 @Composable
 fun SampleApp(platformActions: PlatformActions = PlatformActions.NONE) {
     SampleTheme {
-        val navController = rememberNavController()
-        RumViewTrackingEffect(navController, onViewStarted = ::addViewOpenedAtAttribute)
+        val backStack = rememberSaveable(saver = BackStackSaver) { mutableStateListOf(SampleScreen.HOME) }
+        RumViewTrackingEffect(backStack)
 
-        val backStackEntry by navController.currentBackStackEntryAsState()
-        val currentRoute = backStackEntry?.run { destination.route }
-        val isBackNavigationAvailable = currentRoute != null && currentRoute != SampleScreen.HOME.screenName
+        val navigateBack = {
+            if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
+        }
 
         Scaffold(
             topBar = {
                 SampleTopBar(
-                    title = currentRoute.orEmpty(),
-                    isBackNavigationAvailable = isBackNavigationAvailable,
-                    onNavigateBack = { navController.navigateUp() }
+                    title = backStack.last().screenName,
+                    isBackNavigationAvailable = backStack.size > 1,
+                    onNavigateBack = { navigateBack() }
                 )
             },
             containerColor = MaterialTheme.colorScheme.background
         ) { contentPadding ->
-            NavHost(
-                navController = navController,
-                startDestination = SampleScreen.HOME.screenName,
-                modifier = Modifier.fillMaxSize().padding(contentPadding)
-            ) {
-                animatedComposable(SampleScreen.HOME) {
-                    HomeScreen(onNavigate = { screen -> navController.navigate(screen.screenName) })
+            NavDisplay(
+                backStack = backStack,
+                modifier = Modifier.fillMaxSize().padding(contentPadding),
+                onBack = { navigateBack() },
+                transitionSpec = { slideTransition(isForward = true) },
+                popTransitionSpec = { slideTransition(isForward = false) },
+                predictivePopTransitionSpec = { slideTransition(isForward = false) },
+                entryProvider = { screen ->
+                    NavEntry(screen) {
+                        when (screen) {
+                            SampleScreen.HOME -> HomeScreen(onNavigate = { nextScreen -> backStack.add(nextScreen) })
+                            SampleScreen.LOGS -> LogsScreen(platformActions.logs)
+                            SampleScreen.CRASH -> CrashScreen(platformActions.crash)
+                            SampleScreen.RUM -> RumScreen(platformActions.rum)
+                            SampleScreen.WEBVIEW -> TrackedWebView(Modifier.fillMaxSize())
+                        }
+                    }
                 }
-                animatedComposable(SampleScreen.LOGS) { LogsScreen(platformActions.logs) }
-                animatedComposable(SampleScreen.CRASH) { CrashScreen(platformActions.crash) }
-                animatedComposable(SampleScreen.RUM) { RumScreen(platformActions.rum) }
-                animatedComposable(SampleScreen.WEBVIEW) { TrackedWebView(Modifier.fillMaxSize()) }
-            }
+            )
         }
     }
 }
 
 private const val TRANSITION_DURATION_MS = 300
 
-private fun NavGraphBuilder.animatedComposable(
-    screen: SampleScreen,
-    content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit
-) {
-    composable(
-        screen.screenName,
-        enterTransition = {
-            slideInHorizontally(
-                initialOffsetX = { fullWidth -> fullWidth },
-                animationSpec = tween(TRANSITION_DURATION_MS)
-            ) + fadeIn()
-        },
-        exitTransition = {
-            slideOutHorizontally(
-                targetOffsetX = { fullWidth -> -fullWidth },
-                animationSpec = tween(TRANSITION_DURATION_MS)
-            ) + fadeOut()
-        },
-        popEnterTransition = {
-            slideInHorizontally(
-                initialOffsetX = { fullWidth -> -fullWidth },
-                animationSpec = tween(TRANSITION_DURATION_MS)
-            ) + fadeIn()
-        },
-        popExitTransition = {
-            slideOutHorizontally(
-                targetOffsetX = { fullWidth -> fullWidth },
-                animationSpec = tween(TRANSITION_DURATION_MS)
-            ) + fadeOut()
-        },
-        content = content
-    )
+private val BackStackSaver = listSaver<SnapshotStateList<SampleScreen>, String>(
+    save = { backStack -> backStack.map { it.name } },
+    restore = { names -> names.map { SampleScreen.valueOf(it) }.toMutableStateList() }
+)
+
+private fun slideTransition(isForward: Boolean): ContentTransform {
+    val direction = if (isForward) 1 else -1
+    val enter = slideInHorizontally(
+        initialOffsetX = { fullWidth -> direction * fullWidth },
+        animationSpec = tween(TRANSITION_DURATION_MS)
+    ) + fadeIn()
+    val exit = slideOutHorizontally(
+        targetOffsetX = { fullWidth -> -direction * fullWidth },
+        animationSpec = tween(TRANSITION_DURATION_MS)
+    ) + fadeOut()
+    return enter togetherWith exit
 }

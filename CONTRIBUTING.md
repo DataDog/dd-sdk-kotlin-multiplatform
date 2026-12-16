@@ -27,6 +27,8 @@ This project hosts the following modules:
     - `integrations/ktor`: Lightweight library providing a bridge integration between Datadog SDK and [Ktor v2 client](https://ktor.io/);
     - `integrations/ktor3`: Lightweight library providing a bridge integration between Datadog SDK and [Ktor v3 client](https://ktor.io/);
     - `integrations/coil3`: Lightweight library providing a bridge integration between Datadog SDK and [Coil 3](https://coil-kt.github.io/coil/);
+    - `integrations/compose-navigation`: Lightweight library providing a bridge integration between Datadog SDK and [Navigation for Compose Multiplatform](https://kotlinlang.org/docs/multiplatform/compose-navigation-routing.html);
+    - `integrations/compose-navigation3`: Lightweight library providing a bridge integration between Datadog SDK and [Navigation 3 for Compose Multiplatform](https://kotlinlang.org/docs/multiplatform/compose-navigation-3.html);
   - `tools/*`: Set of modules used to extend the tools we use in our workflow:
     - `tools/build-plugins`: Convention plugins to ease build configuration;
     - `tools/settings-plugin`: Settings plugin sharing the repository definitions (with the CI Depot proxy) between the Gradle builds;

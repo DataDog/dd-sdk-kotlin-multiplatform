@@ -211,12 +211,12 @@ fun reportAppFullyDisplayed() {
     RumMonitor.get().reportAppFullyDisplayed()
 }
 
-@OptIn(ExperimentalTime::class)
 fun addViewOpenedAtAttribute() {
-    RumMonitor.get().addViewAttributes(
-        mapOf("view-opened-at" to Clock.System.now().toEpochMilliseconds())
-    )
+    RumMonitor.get().addViewAttributes(viewOpenedAtAttributes())
 }
+
+@OptIn(ExperimentalTime::class)
+fun viewOpenedAtAttributes(): Map<String, Any?> = mapOf("view-opened-at" to Clock.System.now().toEpochMilliseconds())
 
 private fun RumConfiguration.Builder.setupRumMappers() = apply {
     setViewEventMapper {

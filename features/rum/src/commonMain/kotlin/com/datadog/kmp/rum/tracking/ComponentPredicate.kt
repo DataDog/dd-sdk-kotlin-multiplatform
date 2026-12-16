@@ -6,18 +6,9 @@
 
 package com.datadog.kmp.rum.tracking
 
-import com.datadog.android.rum.tracking.ActivityViewTrackingStrategy
-import com.datadog.android.rum.tracking.FragmentViewTrackingStrategy
-import com.datadog.android.rum.tracking.ViewTrackingStrategy
-import com.datadog.android.rum.tracking.ComponentPredicate as NativeComponentPredicate
-
 /**
- * Used to decide which Android component of your application should be considered
- * as a RUM View Event instance in a [ViewTrackingStrategy].
- * @see FragmentViewTrackingStrategy
- * @see ActivityViewTrackingStrategy
- * @see MixedViewTrackingStrategy
- * @see NavigationViewTrackingStrategy
+ * Used to decide which component of your application (for example an Android Activity or a navigation destination)
+ * should be considered as a RUM View Event instance by a view tracking strategy.
  */
 interface ComponentPredicate<T> {
     /**
@@ -38,13 +29,3 @@ interface ComponentPredicate<T> {
      */
     fun getViewName(component: T): String?
 }
-
-internal val <T> ComponentPredicate<T>.native: NativeComponentPredicate<T>
-    get() {
-        val kmpPredicate = this
-        return object : NativeComponentPredicate<T> {
-            override fun accept(component: T) = kmpPredicate.accept(component)
-
-            override fun getViewName(component: T) = kmpPredicate.getViewName(component)
-        }
-    }

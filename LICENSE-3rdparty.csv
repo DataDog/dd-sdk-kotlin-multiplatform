@@ -16,6 +16,7 @@ import,androidx.graphics,Apache-2.0,Copyright 2018 The Android Open Source Proje
 import,androidx.lifecycle,Apache-2.0,Copyright 2018 The Android Open Source Project
 import,androidx.loader,Apache-2.0,Copyright 2018 The Android Open Source Project
 import,androidx.navigation,Apache-2.0,Copyright 2018 The Android Open Source Project
+import,androidx.navigation3,Apache-2.0,Copyright 2025 The Android Open Source Project
 import,androidx.navigationevent,Apache-2.0,Copyright 2018 The Android Open Source Project
 import,androidx.savedstate,Apache-2.0,Copyright 2018 The Android Open Source Project
 import,androidx.versionedparcelable,Apache-2.0,Copyright 2018 The Android Open Source Project
@@ -30,6 +31,8 @@ import,io.ktor,Apache-2.0,Copyright 2000-2023 JetBrains s.r.o.
 import,org.jetbrains,Apache-2.0,Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors
 import,org.jetbrains.androidx.lifecycle,Apache-2.0,Copyright 2020-2025 JetBrains s.r.o. and respective authors and developers
 import,org.jetbrains.androidx.navigation,Apache-2.0,Copyright 2020-2025 JetBrains s.r.o. and respective authors and developers
+import,org.jetbrains.androidx.navigation3,Apache-2.0,Copyright 2020-2025 JetBrains s.r.o. and respective authors and developers
+import,org.jetbrains.androidx.navigationevent,Apache-2.0,Copyright 2020-2025 JetBrains s.r.o. and respective authors and developers
 import,org.jetbrains.androidx.savedstate,Apache-2.0,Copyright 2020-2025 JetBrains s.r.o. and respective authors and developers
 import,org.jetbrains.compose.animation,Apache-2.0,Copyright 2020-2025 JetBrains s.r.o. and respective authors and developers
 import,org.jetbrains.compose.annotation-internal,Apache-2.0,Copyright 2020-2025 JetBrains s.r.o. and respective authors and developers

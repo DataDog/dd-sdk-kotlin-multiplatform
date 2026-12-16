@@ -11,7 +11,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.UIKitView
-import androidx.navigation.NavHostController
 import com.datadog.kmp.sample.WEB_VIEW_TRACKING_LOAD_URL
 import com.datadog.kmp.sample.startWebViewTracking
 import com.datadog.kmp.sample.stopWebViewTracking
@@ -21,12 +20,6 @@ import platform.Foundation.NSURL
 import platform.Foundation.NSURLRequest
 import platform.WebKit.WKWebView
 import platform.WebKit.WKWebViewConfiguration
-
-@Composable
-internal actual fun RumViewTrackingEffect(navController: NavHostController, onViewStarted: () -> Unit) {
-    // Compose UI is rendered on a single canvas, so the iOS SDK can't track its screens automatically
-    ManualRumViewTrackingEffect(navController, onViewStarted)
-}
 
 // Session Replay for iOS doesn't support Compose Multiplatform
 internal actual fun Modifier.maskAllTextInSessionReplay(): Modifier = this

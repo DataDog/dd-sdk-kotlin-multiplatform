@@ -1,0 +1,10 @@
+class com.datadog.kmp.compose.navigation3.AcceptAllNavKeyPredicate<T: Any> : com.datadog.kmp.rum.tracking.ComponentPredicate<T>
+  override fun accept(T): Boolean
+  override fun getViewName(T): String?
+interface com.datadog.kmp.compose.navigation3.AttributesResolver<T: Any>
+  fun resolveAttributes(T): Map<String, Any?>
+interface com.datadog.kmp.compose.navigation3.BackStackKeyResolver<T: Any>
+  fun getStableKey(T): String
+class com.datadog.kmp.compose.navigation3.HashcodeBackStackKeyResolver<T: Any> : BackStackKeyResolver<T>
+  override fun getStableKey(T): String
+fun <T: Any> NavigationTrackingEffect(List<T>, com.datadog.kmp.rum.tracking.ComponentPredicate<T> = AcceptAllNavKeyPredicate(), BackStackKeyResolver<T> = HashcodeBackStackKeyResolver(), AttributesResolver<T> = NoOpAttributesResolver())

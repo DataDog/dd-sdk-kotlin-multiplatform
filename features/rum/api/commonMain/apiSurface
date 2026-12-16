@@ -117,6 +117,9 @@ enum com.datadog.kmp.rum.operations.FailureReason
   - ERROR
   - ABANDONED
   - OTHER
+interface com.datadog.kmp.rum.tracking.ComponentPredicate<T>
+  fun accept(T): Boolean
+  fun getViewName(T): String?
 data class com.datadog.kmp.rum.model.ActionEvent
   constructor(kotlin.Long, Application, kotlin.String? = null, kotlin.String? = null, kotlin.String? = null, kotlin.String? = null, kotlin.String? = null, ActionEventSession, ActionEventSource? = null, ActionEventView, Usr? = null, Account? = null, Connectivity? = null, Display? = null, Synthetics? = null, CiTest? = null, Os? = null, Device? = null, Dd, Context? = null, Container? = null, ActionEventAction)
   val type: kotlin.String
