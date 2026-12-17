@@ -8,6 +8,7 @@ package com.datadog.kmp.sample.ui
 
 import androidx.compose.runtime.Composable
 import com.datadog.kmp.compose.navigation3.AttributesResolver
+import com.datadog.kmp.compose.navigation3.BackStackKeyResolver
 import com.datadog.kmp.compose.navigation3.NavigationTrackingEffect
 import com.datadog.kmp.rum.tracking.ComponentPredicate
 import com.datadog.kmp.sample.SampleScreen
@@ -18,6 +19,7 @@ internal fun RumViewTrackingEffect(backStack: List<SampleScreen>) {
     NavigationTrackingEffect(
         backStack = backStack,
         keyPredicate = ScreenNamePredicate,
+        backStackKeyResolver = ScreenNameKeyResolver,
         attributesResolver = ViewOpenedAtAttributesResolver
     )
 }
@@ -27,6 +29,12 @@ private object ScreenNamePredicate : ComponentPredicate<SampleScreen> {
     override fun accept(component: SampleScreen): Boolean = true
 
     override fun getViewName(component: SampleScreen): String = component.screenName
+}
+
+// the key is used as the RUM view URL: a readable one, the same on all platforms, instead of the default hash code.
+// Each screen is at most once in the back stack, so the key is unique.
+private object ScreenNameKeyResolver : BackStackKeyResolver<SampleScreen> {
+    override fun getStableKey(item: SampleScreen): String = item.screenName
 }
 
 private object ViewOpenedAtAttributesResolver : AttributesResolver<SampleScreen> {

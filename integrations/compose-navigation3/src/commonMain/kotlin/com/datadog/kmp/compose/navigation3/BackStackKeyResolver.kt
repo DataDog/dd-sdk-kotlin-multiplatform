@@ -12,7 +12,8 @@ package com.datadog.kmp.compose.navigation3
  * back stack, and that two different items should not return the same key.
  *
  * This is used in [com.datadog.kmp.rum.RumMonitor.startView] and [com.datadog.kmp.rum.RumMonitor.stopView] as the key
- * to identify items in the back stack and track them as Views in RUM.
+ * to identify items in the back stack and track them as Views in RUM. The key is also used as the URL of the RUM View,
+ * so prefer a stable, route-like string without argument values.
  *
  * @param T the type of item in the back stack.
  */

@@ -52,8 +52,10 @@ when `NavigationTrackingEffect` leaves the composition, and when the back stack 
 - `keyPredicate` filters the tracked keys and gives them custom names. A key it rejects keeps the previous view active,
   as the previous screen may still be visible, and that view is started again when the application comes back to the
   foreground.
-- `backStackKeyResolver` gives the RUM View key of each back stack key. The default one uses `hashCode()`, so make sure
-  your keys implement it consistently (for example with data classes or data objects).
+- `backStackKeyResolver` gives the RUM View key of each back stack key, which is also used as the view URL. The default
+  one uses `hashCode()`, so the view URL is a number: return a stable, route-like string instead (for example `"home"`
+  or `"product/details"`), without argument values to avoid high-cardinality URLs and personal data. With the default,
+  make sure your keys implement `hashCode()` consistently (for example with data classes or data objects).
 - `attributesResolver` adds attributes to the RUM View of each back stack key.
 
 To avoid tracking the same screens twice, disable the automatic view tracking on Android with
