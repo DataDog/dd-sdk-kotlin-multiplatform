@@ -8,15 +8,6 @@ package com.datadog.kmp.sample.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavHostController
-
-/**
- * Tracks the destinations of the given [navController] as RUM views.
- *
- * @param onViewStarted called after each RUM view is started, for example to add attributes to it.
- */
-@Composable
-internal expect fun RumViewTrackingEffect(navController: NavHostController, onViewStarted: () -> Unit)
 
 /**
  * Masks all the text of the element in Session Replay, when the platform supports it for Compose.

@@ -42,21 +42,18 @@ kotlin {
             api(projects.sample.shared)
             api(projects.features.logs)
             implementation(projects.features.rum)
+            implementation(projects.integrations.composeNavigation3)
 
             api(libs.cmp.runtime)
             api(libs.cmp.foundation)
             api(libs.cmp.ui)
             implementation(libs.cmp.ui.tooling.preview)
             implementation(libs.cmp.material3)
-            implementation(libs.cmp.navigation.compose)
+            implementation(libs.cmp.navigation3.ui)
             implementation(libs.cmp.lifecycle.runtime.compose)
         }
 
         androidMain.dependencies {
-            implementation(libs.datadog.android.compose)
-            // has to be here, because compose module above has some classes from Android RUM in public API and
-            // compose module has RUM as "implementation", not "api". This is mentioned in README
-            implementation(libs.datadog.android.rum)
             implementation(libs.datadog.android.sessionReplayCompose)
         }
     }

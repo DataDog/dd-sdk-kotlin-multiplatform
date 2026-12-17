@@ -1,0 +1,4 @@
+class com.datadog.kmp.compose.navigation.AcceptAllNavDestinations : com.datadog.kmp.rum.tracking.ComponentPredicate<androidx.navigation.NavDestination>
+  override fun accept(androidx.navigation.NavDestination): Boolean
+  override fun getViewName(androidx.navigation.NavDestination): String?
+fun NavigationViewTrackingEffect(androidx.navigation.NavController, Boolean = true, com.datadog.kmp.rum.tracking.ComponentPredicate<androidx.navigation.NavDestination> = AcceptAllNavDestinations())

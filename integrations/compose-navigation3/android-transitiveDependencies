@@ -1,0 +1,18 @@
+Dependencies List
+
+androidx.annotation:annotation-experimental:1.4.1               :   38 Kb
+androidx.annotation:annotation-jvm:1.9.1                        :   59 Kb
+androidx.arch.core:core-common:2.2.0                            :   11 Kb
+androidx.compose.runtime:runtime-android:1.8.2                  :    2 Mb
+androidx.lifecycle:lifecycle-common-jvm:2.9.2                   :   59 Kb
+androidx.lifecycle:lifecycle-runtime-android:2.9.2              :   80 Kb
+androidx.lifecycle:lifecycle-runtime-compose-android:2.9.2      :  996 Kb
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.2          :    5 Kb
+org.jetbrains.kotlin:kotlin-stdlib:2.2.21                       : 1720 Kb
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1          :   19 Kb
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.1         : 1510 Kb
+org.jetbrains:annotations:23.0.0                                :   28 Kb
+org.jspecify:jspecify:1.0.0                                     :    3 Kb
+
+Total transitive dependencies size                              :    6 Mb
+

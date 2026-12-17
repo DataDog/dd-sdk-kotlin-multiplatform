@@ -11,7 +11,7 @@
 
 **Note**: Session Replay and WebView tracking are not supported on `tvOS`.
 
-**Note**: The Coil 3 integration is not supported on `tvOS`.
+**Note**: The Coil 3 and Compose Multiplatform integrations are not supported on `tvOS`.
 
 ## Getting Started
 
@@ -31,6 +31,11 @@ If you use Ktor to make network requests in your application, see Datadog's [ded
 
 ### Coil
 If you use Coil to load images in your application, see Datadog's [dedicated library](integrations/coil3/README.md).
+
+### Compose Multiplatform
+
+If you use Compose Multiplatform in your application, see Datadog's dedicated libraries for
+[Navigation](integrations/compose-navigation/README.md) and [Navigation 3](integrations/compose-navigation3/README.md).
 
 ## Looking up your logs
 

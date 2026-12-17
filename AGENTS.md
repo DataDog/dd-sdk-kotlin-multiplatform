@@ -21,13 +21,15 @@ and the Apple targets (iOS, tvOS) delegate to [`dd-sdk-ios`](https://github.com/
   maps the common API and models to the native ones. If a feature needs new native behavior, it usually
   has to land in `dd-sdk-android` / `dd-sdk-ios` first, followed by a native SDK version bump here.
 - Supported platforms: Android API 23+ and iOS/tvOS 15+ (see `README.md`). Session Replay, WebView
-  tracking and the Coil 3 integration have no tvOS targets.
+  tracking, the Coil 3 integration and the Compose Multiplatform integrations have no tvOS targets.
 
 # Module Map
 
 - `core` — SDK entry point (`Datadog`), configuration, tracking consent, user and account info.
 - `features/*` — product features: `logs`, `rum`, `session-replay`, `webview`.
-- `integrations/*` — third-party library integrations: `ktor` (Ktor 2), `ktor3` (Ktor 3), `coil3` (Coil 3).
+- `integrations/*` — third-party library integrations: `ktor` (Ktor 2), `ktor3` (Ktor 3), `coil3` (Coil 3),
+  `compose-navigation` (Navigation for Compose Multiplatform), `compose-navigation3` (Navigation 3 for Compose
+  Multiplatform).
 - `tools/build-plugins` — included build with the convention plugins (`datadog-build-config`, `api-surface`,
   `transitive-dependencies`, `json-schema-generator`, `datadog-ios-build-spm`, `datadog-ios-frameworks`,
   `detekt-conventions`, `ktlint`).
