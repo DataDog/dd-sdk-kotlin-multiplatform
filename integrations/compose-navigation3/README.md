@@ -29,13 +29,13 @@ Set up RUM monitoring. See the [Datadog Kotlin Multiplatform RUM Collection docu
 
 ### Navigation tracking
 
-Track the back stack as RUM Views by calling `NavigationTrackingEffect` next to your `NavDisplay`:
+Track the back stack as RUM Views by calling `NavigationViewTrackingEffect` next to your `NavDisplay`:
 
 ```kotlin
 @Composable
 fun App() {
     val backStack = rememberNavBackStack(Home)
-    NavigationTrackingEffect(
+    NavigationViewTrackingEffect(
         backStack = backStack,
         keyPredicate = AcceptAllNavKeyPredicate(),
         backStackKeyResolver = HashcodeBackStackKeyResolver()
@@ -47,7 +47,7 @@ fun App() {
 
 The top key of the back stack is tracked as a RUM View, named after the class of the key. The active view is stopped
 when the application goes to the background and started again when it comes back to the foreground. It is also stopped
-when `NavigationTrackingEffect` leaves the composition, and when the back stack becomes empty.
+when `NavigationViewTrackingEffect` leaves the composition, and when the back stack becomes empty.
 
 - `keyPredicate` filters the tracked keys and gives them custom names. A key it rejects keeps the previous view active,
   as the previous screen may still be visible, and that view is started again when the application comes back to the

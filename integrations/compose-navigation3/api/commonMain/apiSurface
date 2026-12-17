@@ -7,4 +7,4 @@ interface com.datadog.kmp.compose.navigation3.BackStackKeyResolver<T: Any>
   fun getStableKey(T): String
 class com.datadog.kmp.compose.navigation3.HashcodeBackStackKeyResolver<T: Any> : BackStackKeyResolver<T>
   override fun getStableKey(T): String
-fun <T: Any> NavigationTrackingEffect(List<T>, com.datadog.kmp.rum.tracking.ComponentPredicate<T> = AcceptAllNavKeyPredicate(), BackStackKeyResolver<T> = HashcodeBackStackKeyResolver(), AttributesResolver<T> = NoOpAttributesResolver())
+fun <T: Any> NavigationViewTrackingEffect(List<T>, com.datadog.kmp.rum.tracking.ComponentPredicate<T> = AcceptAllNavKeyPredicate(), BackStackKeyResolver<T> = HashcodeBackStackKeyResolver(), AttributesResolver<T> = NoOpAttributesResolver())
