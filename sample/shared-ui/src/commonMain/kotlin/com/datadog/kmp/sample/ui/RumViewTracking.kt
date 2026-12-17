@@ -9,14 +9,14 @@ package com.datadog.kmp.sample.ui
 import androidx.compose.runtime.Composable
 import com.datadog.kmp.compose.navigation3.AttributesResolver
 import com.datadog.kmp.compose.navigation3.BackStackKeyResolver
-import com.datadog.kmp.compose.navigation3.NavigationTrackingEffect
+import com.datadog.kmp.compose.navigation3.NavigationViewTrackingEffect
 import com.datadog.kmp.rum.tracking.ComponentPredicate
 import com.datadog.kmp.sample.SampleScreen
 import com.datadog.kmp.sample.viewOpenedAtAttributes
 
 @Composable
 internal fun RumViewTrackingEffect(backStack: List<SampleScreen>) {
-    NavigationTrackingEffect(
+    NavigationViewTrackingEffect(
         backStack = backStack,
         keyPredicate = ScreenNamePredicate,
         backStackKeyResolver = ScreenNameKeyResolver,

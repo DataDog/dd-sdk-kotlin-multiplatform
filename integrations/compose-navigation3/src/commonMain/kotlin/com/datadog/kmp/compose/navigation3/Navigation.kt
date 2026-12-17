@@ -36,7 +36,7 @@ import com.datadog.kmp.rum.tracking.ComponentPredicate
  */
 @Composable
 @NonRestartableComposable
-fun <T : Any> NavigationTrackingEffect(
+fun <T : Any> NavigationViewTrackingEffect(
     backStack: List<T>,
     keyPredicate: ComponentPredicate<T> = AcceptAllNavKeyPredicate(),
     backStackKeyResolver: BackStackKeyResolver<T> = HashcodeBackStackKeyResolver(),
