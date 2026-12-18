@@ -385,6 +385,18 @@ publish:release-coil3:
     - !reference [.snippets, set-publishing-credentials]
     - ./gradlew :integrations:coil3:publishToSonatype closeSonatypeStagingRepository --stacktrace --no-daemon
 
+publish:release-compose-action:
+  tags: [ "macos:tahoe-arm64, specific:true" ]
+  only:
+    - tags
+  stage: publish
+  timeout: 30m
+  before_script:
+    - !reference [ .snippets, setup-gradle ]
+  script:
+    - !reference [.snippets, set-publishing-credentials]
+    - ./gradlew :integrations:compose-action:publishToSonatype closeSonatypeStagingRepository --stacktrace --no-daemon
+
 publish:release-compose-navigation:
   tags: [ "macos:tahoe-arm64, specific:true" ]
   only:

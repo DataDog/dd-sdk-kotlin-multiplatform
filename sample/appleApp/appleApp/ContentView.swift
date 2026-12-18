@@ -81,7 +81,7 @@ internal struct RumView: View {
     }
 }
 
-/// Buttons for the given scenarios. A RUM action is tracked for each of them by `SampleAction.perform()`.
+/// Buttons for the given scenarios. A RUM action is tracked for each tap on them.
 internal struct ActionsView: View {
     let actions: [SampleAction]
     var sectionTitle: String? = nil
@@ -107,7 +107,10 @@ private struct ActionButton: View {
     let action: SampleAction
 
     var body: some View {
-        Button(action: { action.perform() }) {
+        Button(action: {
+            UtilsKt.trackAction(actionName: action.actionName)
+            action.run()
+        }) {
             Text(action.title)
                 .padding()
                 .background(action.color.background)

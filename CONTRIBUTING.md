@@ -27,6 +27,7 @@ This project hosts the following modules:
     - `integrations/ktor`: Lightweight library providing a bridge integration between Datadog SDK and [Ktor v2 client](https://ktor.io/);
     - `integrations/ktor3`: Lightweight library providing a bridge integration between Datadog SDK and [Ktor v3 client](https://ktor.io/);
     - `integrations/coil3`: Lightweight library providing a bridge integration between Datadog SDK and [Coil 3](https://coil-kt.github.io/coil/);
+    - `integrations/compose-action`: Lightweight library providing a bridge integration between Datadog SDK and [Compose Multiplatform](https://kotlinlang.org/docs/multiplatform/compose-multiplatform.html) to track actions (taps, swipes and scrolls);
     - `integrations/compose-navigation`: Lightweight library providing a bridge integration between Datadog SDK and [Navigation for Compose Multiplatform](https://kotlinlang.org/docs/multiplatform/compose-navigation-routing.html);
     - `integrations/compose-navigation3`: Lightweight library providing a bridge integration between Datadog SDK and [Navigation 3 for Compose Multiplatform](https://kotlinlang.org/docs/multiplatform/compose-navigation-3.html);
   - `tools/*`: Set of modules used to extend the tools we use in our workflow:
