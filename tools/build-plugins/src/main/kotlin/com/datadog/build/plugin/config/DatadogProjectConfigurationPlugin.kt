@@ -112,6 +112,7 @@ private fun Project.applyKotlinMultiplatformConfig(configExtension: DatadogBuild
                     ":features:session-replay",
                     ":features:webview",
                     ":integrations:coil3",
+                    ":integrations:compose-action",
                     ":integrations:compose-navigation",
                     ":integrations:compose-navigation3",
                     // Compose Multiplatform UI is not available for tvOS

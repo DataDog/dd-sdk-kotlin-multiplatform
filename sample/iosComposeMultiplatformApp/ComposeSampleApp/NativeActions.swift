@@ -8,7 +8,7 @@ import composeSampleLib
 import DatadogRUM
 
 /// Scenarios which can only be implemented in Swift. They are displayed in the shared Compose UI after the ones from
-/// `SampleActions`, and a RUM action is tracked for each of them by `SampleAction.perform()`.
+/// `SampleActions`, and a RUM action is tracked for each of them by the Compose button which runs them.
 internal enum NativeActions {
     static let all = PlatformActions(
         logs: [

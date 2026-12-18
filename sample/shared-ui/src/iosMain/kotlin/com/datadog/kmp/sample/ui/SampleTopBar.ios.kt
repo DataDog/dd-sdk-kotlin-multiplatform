@@ -11,15 +11,17 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import com.datadog.kmp.compose.action.trackClick
+import com.datadog.kmp.rum.ExperimentalRumApi
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalRumApi::class)
 @Composable
 internal actual fun SampleTopBar(title: String, isBackNavigationAvailable: Boolean, onNavigateBack: () -> Unit) {
     CenterAlignedTopAppBar(
         title = { Text(title) },
         navigationIcon = {
             if (isBackNavigationAvailable) {
-                TextButton(onClick = onNavigateBack) { Text("Back") }
+                TextButton(onClick = trackClick("Back", onClick = onNavigateBack)) { Text("Back") }
             }
         }
     )

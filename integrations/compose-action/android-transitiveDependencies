@@ -1,0 +1,30 @@
+Dependencies List
+
+androidx.annotation:annotation-experimental:1.4.1               :   38 Kb
+androidx.annotation:annotation-jvm:1.9.1                        :   59 Kb
+androidx.arch.core:core-common:2.2.0                            :   11 Kb
+androidx.collection:collection-jvm:1.5.0                        :  857 Kb
+androidx.compose.animation:animation-android:1.8.2              : 1423 Kb
+androidx.compose.animation:animation-core-android:1.8.2         : 1365 Kb
+androidx.compose.foundation:foundation-android:1.8.2            :    5 Mb
+androidx.compose.foundation:foundation-layout-android:1.8.2     :  689 Kb
+androidx.compose.runtime:runtime-android:1.8.2                  :    2 Mb
+androidx.compose.runtime:runtime-saveable-android:1.8.2         : 1001 Kb
+androidx.compose.ui:ui-android:1.8.2                            :    5 Mb
+androidx.compose.ui:ui-geometry-android:1.8.2                   :   60 Kb
+androidx.compose.ui:ui-graphics-android:1.8.2                   : 1586 Kb
+androidx.compose.ui:ui-text-android:1.8.2                       :  911 Kb
+androidx.compose.ui:ui-unit-android:1.8.2                       :  101 Kb
+androidx.compose.ui:ui-util-android:1.8.2                       :   22 Kb
+androidx.lifecycle:lifecycle-common-jvm:2.8.7                   :   55 Kb
+androidx.lifecycle:lifecycle-runtime-android:2.8.7              :   80 Kb
+androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7      :   56 Kb
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7          : 1333 b 
+org.jetbrains.kotlin:kotlin-stdlib:2.2.21                       : 1720 Kb
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0          :   19 Kb
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0         : 1512 Kb
+org.jetbrains:annotations:23.0.0                                :   28 Kb
+org.jspecify:jspecify:1.0.0                                     :    3 Kb
+
+Total transitive dependencies size                              :   24 Mb
+

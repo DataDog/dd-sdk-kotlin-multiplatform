@@ -152,6 +152,7 @@ val publishableProjects = listOf(
     projects.integrations.ktor,
     projects.integrations.ktor3,
     projects.integrations.coil3,
+    projects.integrations.composeAction,
     projects.integrations.composeNavigation,
     projects.integrations.composeNavigation3
 )
@@ -182,6 +183,7 @@ val tvosUnitTestAllTask = tasks.register("tvosUnitTestAll") {
                 ":features:session-replay",
                 ":features:webview",
                 ":integrations:coil3",
+                ":integrations:compose-action",
                 ":integrations:compose-navigation",
                 ":integrations:compose-navigation3"
             )

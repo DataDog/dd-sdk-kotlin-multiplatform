@@ -26,11 +26,11 @@ composeMultiplatform-lifecycle = "2.9.6"
 # Navigation 3 for Compose Multiplatform, used by the Compose sample apps. The 1.0.0 alphas are the last ones built with
 # Kotlin 2.2 and Compose Multiplatform 1.10: 1.1.0+ is built with Kotlin 2.3 (see the comment on composeMultiplatform)
 composeMultiplatform-navigation3 = "1.0.0-alpha06"
-# Compose Multiplatform versions the integrations (integrations/compose-navigation and integrations/compose-navigation3)
-# are compiled against: the lowest ones providing the APIs they use, so that they don't bring newer versions to an
-# application than the ones it already has. Don't bump them without a need. Navigation 2.9.0 is the first stable release
-# with the multiplatform SavedState navigation arguments; the Compose runtime and lifecycle versions are the ones it
-# requires.
+# Compose Multiplatform versions the integrations (integrations/compose-action, integrations/compose-navigation and
+# integrations/compose-navigation3) are compiled against: the lowest ones providing the APIs they use, so that they don't
+# bring newer versions to an application than the ones it already has. Don't bump them without a need. Navigation 2.9.0
+# is the first stable release with the multiplatform SavedState navigation arguments; the Compose runtime and lifecycle
+# versions are the ones it requires. Compose foundation 1.8 is the first release with a stable AnchoredDraggableState.
 composeMultiplatform-forSdk = "1.8.2"
 composeMultiplatform-lifecycle-forSdk = "2.9.4"
 composeMultiplatform-navigation-forSdk = "2.9.0"
@@ -78,6 +78,7 @@ cmp-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview
 cmp-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMultiplatform-material3" }
 cmp-lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "composeMultiplatform-lifecycle" }
 cmp-runtime-forSdk = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform-forSdk" }
+cmp-foundation-forSdk = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform-forSdk" }
 cmp-lifecycle-runtime-compose-forSdk = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "composeMultiplatform-lifecycle-forSdk" }
 cmp-navigation-runtime-forSdk = { module = "org.jetbrains.androidx.navigation:navigation-runtime", version.ref = "composeMultiplatform-navigation-forSdk" }
 cmp-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "composeMultiplatform-navigation3" }

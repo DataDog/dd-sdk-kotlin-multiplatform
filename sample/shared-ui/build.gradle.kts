@@ -42,6 +42,7 @@ kotlin {
             api(projects.sample.shared)
             api(projects.features.logs)
             implementation(projects.features.rum)
+            implementation(projects.integrations.composeAction)
             implementation(projects.integrations.composeNavigation3)
 
             api(libs.cmp.runtime)
