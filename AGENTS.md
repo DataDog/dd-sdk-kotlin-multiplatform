@@ -275,6 +275,16 @@ and flag violations of them when reviewing a PR.
 - Use named arguments when the meaning of a value isn't clear at the call site.
 - Reuse an existing helper instead of writing another copy; extract a shared utility when a second copy appears.
 
+## Compose Tracking Parity with dd-sdk-android
+
+The Compose integrations reimplement the tracking logic of
+[`dd-sdk-android-compose`](https://github.com/DataDog/dd-sdk-android/tree/develop/integrations/dd-sdk-android-compose)
+in common code instead of delegating to it: `integrations/compose-navigation` ↔ `Navigation.kt`,
+`integrations/compose-navigation3` ↔ `Navigation3.kt` and its resolvers, and `integrations/compose-action` ↔
+`InteractionTracking.kt`, `InteractionType.kt`. When you change tracking behavior in these modules (view naming,
+back stack handling, which interactions report actions, attributes), compare it with the `dd-sdk-android`
+counterpart, and either port the change there or note the divergence in the PR description.
+
 # Testing
 
 Before creating, editing, or reviewing test code, load and follow the project `sdk-tests` skill from
