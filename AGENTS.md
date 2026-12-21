@@ -28,8 +28,8 @@ and the Apple targets (iOS, tvOS) delegate to [`dd-sdk-ios`](https://github.com/
 - `core` — SDK entry point (`Datadog`), configuration, tracking consent, user and account info.
 - `features/*` — product features: `logs`, `rum`, `session-replay`, `webview`.
 - `integrations/*` — third-party library integrations: `ktor` (Ktor 2), `ktor3` (Ktor 3), `coil3` (Coil 3),
-  `compose-navigation` (Navigation for Compose Multiplatform), `compose-navigation3` (Navigation 3 for Compose
-  Multiplatform).
+  `compose-action` (Compose Multiplatform action tracking), `compose-navigation` (Navigation for Compose
+  Multiplatform), `compose-navigation3` (Navigation 3 for Compose Multiplatform).
 - `tools/build-plugins` — included build with the convention plugins (`datadog-build-config`, `api-surface`,
   `transitive-dependencies`, `json-schema-generator`, `datadog-ios-build-spm`, `datadog-ios-frameworks`,
   `detekt-conventions`, `ktlint`).

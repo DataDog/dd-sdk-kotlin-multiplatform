@@ -38,7 +38,7 @@ enum class SampleActionColor(val argb: Long) {
 /**
  * Scenario of the sample apps, displayed as a button.
  *
- * @param actionName name of the RUM action tracked when the scenario is performed.
+ * @param actionName name of the RUM action that the UI tracks when the button is tapped.
  * @param title text of the button.
  * @param color color of the button.
  * @param block the scenario itself.
@@ -53,10 +53,9 @@ class SampleAction(
         this(actionName, actionName, color, block)
 
     /**
-     * Tracks a RUM action named [actionName] and runs the scenario.
+     * Runs the scenario. The RUM action of the tap is tracked by the UI displaying the button.
      */
-    fun perform() {
-        trackAction(actionName)
+    fun run() {
         block()
     }
 }

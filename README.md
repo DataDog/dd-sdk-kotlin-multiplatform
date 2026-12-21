@@ -35,7 +35,8 @@ If you use Coil to load images in your application, see Datadog's [dedicated lib
 ### Compose Multiplatform
 
 If you use Compose Multiplatform in your application, see Datadog's dedicated libraries for
-[Navigation](integrations/compose-navigation/README.md) and [Navigation 3](integrations/compose-navigation3/README.md).
+[action tracking](integrations/compose-action/README.md), [Navigation](integrations/compose-navigation/README.md)
+and [Navigation 3](integrations/compose-navigation3/README.md).
 
 ## Looking up your logs
 

@@ -17,15 +17,17 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
+import com.datadog.kmp.compose.action.trackClick
+import com.datadog.kmp.rum.ExperimentalRumApi
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalRumApi::class)
 @Composable
 internal actual fun SampleTopBar(title: String, isBackNavigationAvailable: Boolean, onNavigateBack: () -> Unit) {
     TopAppBar(
         title = { Text(title) },
         navigationIcon = {
             if (isBackNavigationAvailable) {
-                IconButton(onClick = onNavigateBack) {
+                IconButton(onClick = trackClick("Navigate up", onClick = onNavigateBack)) {
                     Icon(imageVector = ArrowBackIcon, contentDescription = "Navigate up")
                 }
             }

@@ -1,0 +1,10 @@
+fun trackClick(String, Map<String, Any?> = emptyMap(), () -> Unit): () -> Unit
+fun <T> trackClick(String, Map<String, Any?> = emptyMap(), (T) -> Unit): (T) -> Unit
+fun <T1, T2> trackClick(String, Map<String, Any?> = emptyMap(), (T1, T2) -> Unit): (T1, T2) -> Unit
+fun <T1, T2, T3> trackClick(String, Map<String, Any?> = emptyMap(), (T1, T2, T3) -> Unit): (T1, T2, T3) -> Unit
+fun TrackInteractionEffect(String, androidx.compose.foundation.interaction.InteractionSource, InteractionType, Map<String, Any?> = emptyMap())
+sealed interface com.datadog.kmp.compose.action.InteractionType
+  class Swipe<T: Any> : InteractionType
+    constructor(androidx.compose.foundation.gestures.AnchoredDraggableState<T>, androidx.compose.foundation.gestures.Orientation, Boolean = false)
+  class Scroll : InteractionType
+    constructor(androidx.compose.foundation.gestures.ScrollableState, androidx.compose.foundation.gestures.Orientation, Boolean = false)

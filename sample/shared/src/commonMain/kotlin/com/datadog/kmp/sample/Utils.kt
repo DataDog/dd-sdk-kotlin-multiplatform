@@ -148,16 +148,17 @@ fun logErrorWithThrowable() {
     )
 }
 
+/**
+ * Custom attributes attached to the RUM actions of the sample scenarios.
+ */
+val sampleActionAttributes: Map<String, Any?> = mapOf(
+    "custom-action-attribute" to "action-attribute-value",
+    "boolean-action-attribute" to true,
+    "nullable-action-attribute" to null
+)
+
 fun trackAction(actionName: String) {
-    RumMonitor.get().addAction(
-        RumActionType.TAP,
-        actionName,
-        mapOf(
-            "custom-action-attribute" to "action-attribute-value",
-            "boolean-action-attribute" to true,
-            "nullable-action-attribute" to null
-        )
-    )
+    RumMonitor.get().addAction(RumActionType.TAP, actionName, sampleActionAttributes)
 }
 
 @Suppress("unused")
