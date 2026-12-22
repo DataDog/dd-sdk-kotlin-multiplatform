@@ -114,6 +114,7 @@ static-analysis-ios:
 
 # Android compiler metadata is checked by the analysis:generated-files-check job (checkGeneratedFiles), which runs on Linux,
 # where Apple targets are not available, so KLIB compiler metadata needs a dedicated check on macOS.
+# The same applies to the metadata compilation of the shared Apple source sets, which otherwise runs only when publishing.
 analysis:apple-compiler-metadata:
   stage: analysis
   tags: [ "macos:tahoe-arm64, specific:true" ]
@@ -121,7 +122,7 @@ analysis:apple-compiler-metadata:
   before_script:
     - !reference [ .snippets, setup-gradle ]
   script:
-    - ./gradlew checkKlibCompilerMetadataChangesAll --stacktrace --no-daemon
+    - ./gradlew checkKlibCompilerMetadataChangesAll compileKotlinMetadataAll --stacktrace --no-daemon
 
 analysis:generated-files-check:
   extends: .cpu-memory-intensive-job

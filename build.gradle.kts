@@ -202,6 +202,21 @@ tasks.register("unitTestAll") {
     dependsOn(jvmUnitTestAllTask, appleUnitTestAllTask)
 }
 
+// Compilations of the shared source sets (commonMain, appleMain, iosMain, ...) run only when publishing, not for tests,
+// and can fail on their own (e.g. on KLIB resolver warnings). The Apple ones are compiled only on macOS.
+tasks.register("compileKotlinMetadataAll") {
+    description = "Compiles the metadata of the shared source sets in all publishable projects, as publishing does."
+    val sharedSourceSetCompilationName = Regex("compile\\w+MainKotlinMetadata")
+    publishableProjects.forEach {
+        val sharedSourceSetCompilations = project(
+            it.targetProjectIdentity.buildTreePath.asString()
+        ).tasks.named { name ->
+            name.matches(sharedSourceSetCompilationName)
+        }
+        dependsOn(sharedSourceSetCompilations)
+    }
+}
+
 tasks.register("lintCheckAll") {
     description = "Runs lint check accross all projects."
     // TODO RUM-16772 Right now it will fail, because KMP Android Library plugin doesn't create lint tasks it seems,

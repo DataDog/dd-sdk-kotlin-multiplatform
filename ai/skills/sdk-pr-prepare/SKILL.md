@@ -68,6 +68,7 @@ Format sources first, then compile the main and test sources once, so the parall
 ./gradlew ktlintFormatAll
 ./gradlew compileAndroidHostTest   # Android main + host test sources of all modules
 ./gradlew iosSimulatorArm64TestBinaries tvosSimulatorArm64TestBinaries   # macOS only: Apple main + test sources
+./gradlew compileKotlinMetadataAll   # shared source sets metadata, compiled otherwise only when publishing (Apple ones on macOS only)
 ```
 
 Don't run `./gradlew --stop` or `./local_ci.sh --clean` here: other checkouts may share the Gradle daemons.
