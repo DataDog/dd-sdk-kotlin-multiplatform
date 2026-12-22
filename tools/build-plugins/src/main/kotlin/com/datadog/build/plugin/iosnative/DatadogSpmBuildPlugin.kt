@@ -54,6 +54,10 @@ class DatadogSpmBuildPlugin : Plugin<Project> {
         val xcodeVersion = target.providers.exec {
             commandLine("xcodebuild", "-version")
         }.standardOutput.asText.map { it.trim() }
+        // These variables can change the xcodebuild output, but are not reflected in the task inputs
+        val xcodeOverrides = listOf("XCODE_XCCONFIG_FILE", "TOOLCHAINS")
+            .map { target.providers.environmentVariable(it) }
+        val isCi = target.providers.environmentVariable("CI").map { it.toBoolean() }.orElse(false)
 
         fun registerSpmBuildTask(
             products: ListProperty<String>,
@@ -63,6 +67,10 @@ class DatadogSpmBuildPlugin : Plugin<Project> {
         ) = target.tasks.register<BuildDatadogSpmFrameworksTask>(sliceBuildTaskName(outputSubdirectory)) {
             dependsOn(resolveDatadogPackage)
             this.xcodeVersion.set(xcodeVersion)
+            stripDebugSymbols.set(isCi)
+            outputs.doNotCacheIf("Xcode build settings or toolchain are overridden by the environment") {
+                xcodeOverrides.any { it.isPresent }
+            }
             packageManifest.set(packageDir.map { it.file("Package.swift") })
             packageResolvedFile.set(packageDir.map { it.file("Package.resolved") })
             clonedSourcePackagesDirectory.set(clonedSourcePackagesDir)
