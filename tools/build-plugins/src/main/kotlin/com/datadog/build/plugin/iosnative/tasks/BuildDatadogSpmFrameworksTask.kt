@@ -12,6 +12,7 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Internal
@@ -35,7 +36,10 @@ import javax.inject.Inject
  * Transitive Swift modules additionally get a header-only framework (their code already lives in the umbrella
  * binary), because depending on the Swift compiler version, generated headers of the product modules may
  * `@import` them (e.g. `DatadogCore-Swift.h` importing `DatadogInternal`).
+ *
+ * The task is cacheable: the resolved package revisions and the Xcode version determine the output.
  */
+@CacheableTask
 abstract class BuildDatadogSpmFrameworksTask @Inject constructor(
     private val execOperations: ExecOperations
 ) : DefaultTask() {
@@ -62,6 +66,10 @@ abstract class BuildDatadogSpmFrameworksTask @Inject constructor(
 
     @get:Input
     abstract val umbrellaFramework: Property<String>
+
+    /** Output of `xcodebuild -version`, so that a cached build of another Xcode (and Swift compiler) isn't reused. */
+    @get:Input
+    abstract val xcodeVersion: Property<String>
 
     @get:Internal
     abstract val clonedSourcePackagesDirectory: DirectoryProperty

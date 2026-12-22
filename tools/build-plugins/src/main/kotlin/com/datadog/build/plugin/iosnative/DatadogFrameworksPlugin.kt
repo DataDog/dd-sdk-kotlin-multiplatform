@@ -33,7 +33,6 @@ class DatadogFrameworksPlugin : Plugin<Project> {
         val kmpExtension = project.extensions.getByType<KotlinMultiplatformExtension>()
 
         project.afterEvaluate {
-            val rootBuildTask = project.rootProject.tasks.named(extension.rootBuildTaskName.get())
             val cinteropFrameworks = extension.frameworks.filter { !it.linkOnly.get() }
             val generateDefsTask = project.tasks.register<GenerateDatadogCInteropDefsTask>(
                 "generateDatadogCInteropDefs"
@@ -52,6 +51,8 @@ class DatadogFrameworksPlugin : Plugin<Project> {
                     KonanTarget.TVOS_X64, KonanTarget.TVOS_SIMULATOR_ARM64 -> DatadogSpmBuildPlugin.TVOS_SIMULATOR_SLICE
                     else -> error("Unsupported Apple target for Datadog root frameworks linkage: $konanTarget")
                 }
+                // Depend on the slice of this target only, so that e.g. iOS simulator tests don't build tvOS frameworks
+                val sliceBuildTask = project.rootProject.tasks.named(DatadogSpmBuildPlugin.sliceBuildTaskName(slice))
                 val frameworksDirectoryPath = project.rootProject.layout.buildDirectory
                     .dir("${DatadogSpmBuildPlugin.FRAMEWORKS_BUILD_DIRECTORY}/$slice")
                     .get()
@@ -63,6 +64,9 @@ class DatadogFrameworksPlugin : Plugin<Project> {
                     .filter { it.targetFamilies.get().contains(konanTarget.family) }
                     .forEach { spec ->
                         mainCompilation.cinterops.maybeCreate(spec.name).apply {
+                            project.tasks.named { it == interopProcessingTaskName }.configureEach {
+                                dependsOn(sliceBuildTask, generateDefsTask)
+                            }
                             defFile(
                                 generateDefsTask.map { task ->
                                     task.outputDirectory.file("${spec.name}.def").get().asFile
@@ -115,14 +119,8 @@ class DatadogFrameworksPlugin : Plugin<Project> {
 
                 binaries.configureEach {
                     linkTaskProvider.configure {
-                        dependsOn(rootBuildTask, generateDefsTask)
+                        dependsOn(sliceBuildTask, generateDefsTask)
                     }
-                }
-            }
-
-            project.tasks.configureEach {
-                if (name.startsWith("cinterop")) {
-                    dependsOn(rootBuildTask, generateDefsTask)
                 }
             }
         }
