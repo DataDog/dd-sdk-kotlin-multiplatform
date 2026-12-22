@@ -105,6 +105,7 @@ The root `build.gradle.kts` registers aggregate tasks:
 ./gradlew ktlintFormatAll       # ktlint format, including the build-plugins included build
 ./gradlew detektAll             # detekt, including the build-plugins included build
 ./gradlew checkGeneratedFiles   # API surface, compiler metadata (Apple only on macOS), transitive dependencies
+./gradlew compileKotlinMetadataAll  # shared source sets metadata compilations (Apple only on macOS), otherwise run only when publishing
 ```
 
 `lintCheckAll` currently fails (the KMP Android library plugin creates no `lint` task in library modules);
@@ -145,6 +146,7 @@ Run these for every module you changed before considering the work done:
 ./gradlew :<module>:detekt
 ./gradlew :<module>:testAndroidHostTest      # Android host and commonTest tests
 ./gradlew :<module>:iosSimulatorArm64Test    # if common or Apple code changed (macOS only); add :<module>:tvosSimulatorArm64Test for modules with tvOS targets
+./gradlew compileKotlinMetadataAll           # if common or Apple code or dependencies changed (Apple source sets only on macOS)
 ./gradlew checkGeneratedFiles                # if public API, dependencies or compiler metadata may have changed; passes only after committing them (see below)
 ```
 
