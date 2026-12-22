@@ -1,3 +1,19 @@
+# 1.10.0 / 2026-12-22
+
+* [FEATURE] RUM: Add Compose Multiplatform navigation tracking integrations. See [#378](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/378)
+  * Rename Navigation 3 tracking effect to `NavigationViewTrackingEffect`. See [#381](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/381)
+  * Add Compose Multiplatform sample app. See [#371](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/371)
+* [FEATURE] RUM: Add action tracking for Compose Multiplatform. See [#382](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/382)
+* [MAINTENANCE] Cap Gradle workers for `ktlint` CI job to fix OOMKilled. See [#367](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/367)
+* [MAINTENANCE] Update Gradle to 9.9.2. See [#373](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/373)
+* [MAINTENANCE] Add AI agent instructions and skills. See [#374](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/374)
+* [MAINTENANCE] Proxy CI dependencies through depot. See [#372](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/372)
+* [MAINTENANCE] Enable parallel Gradle execution. See [#375](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/375)
+* [MAINTENANCE] Add agent skill for native SDK updates. See [#376](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/376)
+* [MAINTENANCE] Update Datadog Android SDK to 3.17.0, iOS SDK to 3.23.0. See [#377](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/377)
+* [MAINTENANCE] Add Datadog MCP server configuration. See [#380](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/380)
+* [MAINTENANCE] Add Compose tracking parity with `dd-sdk-android` note to `AGENTS.md`. See [#383](https://github.com/DataDog/dd-sdk-kotlin-multiplatform/pull/383)
+
 # 1.9.0 / 2026-11-16
 
 **Note**: This version bumps the minimum supported iOS and tvOS version from 12.0 to 15.0.
