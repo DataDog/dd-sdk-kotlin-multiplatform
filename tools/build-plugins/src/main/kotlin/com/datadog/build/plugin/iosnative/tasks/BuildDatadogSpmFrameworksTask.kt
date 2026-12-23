@@ -73,8 +73,8 @@ abstract class BuildDatadogSpmFrameworksTask @Inject constructor(
 
     /**
      * Whether to strip debug symbols from the framework binaries. They only reference object files in
-     * [derivedDataDirectory], which are missing when the frameworks are restored from the build cache, and `dsymutil`
-     * prints a warning for each of them. Without debug symbols it is not possible to step into the Datadog iOS SDK.
+     * [derivedDataDirectory], which are missing when the frameworks are restored from the build cache, so only stripped
+     * frameworks are cached. Without debug symbols it is not possible to step into the Datadog iOS SDK.
      */
     @get:Input
     abstract val stripDebugSymbols: Property<Boolean>

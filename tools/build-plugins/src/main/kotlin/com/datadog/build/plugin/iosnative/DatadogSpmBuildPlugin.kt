@@ -71,6 +71,9 @@ class DatadogSpmBuildPlugin : Plugin<Project> {
             outputs.doNotCacheIf("Xcode build settings or toolchain are overridden by the environment") {
                 xcodeOverrides.any { it.isPresent }
             }
+            outputs.doNotCacheIf("Debug symbols reference object files that are not cached") {
+                !stripDebugSymbols.get()
+            }
             packageManifest.set(packageDir.map { it.file("Package.swift") })
             packageResolvedFile.set(packageDir.map { it.file("Package.resolved") })
             clonedSourcePackagesDirectory.set(clonedSourcePackagesDir)
