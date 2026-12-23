@@ -12,6 +12,7 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.tasks.CacheableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Internal
@@ -35,7 +36,10 @@ import javax.inject.Inject
  * Transitive Swift modules additionally get a header-only framework (their code already lives in the umbrella
  * binary), because depending on the Swift compiler version, generated headers of the product modules may
  * `@import` them (e.g. `DatadogCore-Swift.h` importing `DatadogInternal`).
+ *
+ * The task is cacheable: the resolved package revisions and the Xcode version determine the output.
  */
+@CacheableTask
 abstract class BuildDatadogSpmFrameworksTask @Inject constructor(
     private val execOperations: ExecOperations
 ) : DefaultTask() {
@@ -62,6 +66,18 @@ abstract class BuildDatadogSpmFrameworksTask @Inject constructor(
 
     @get:Input
     abstract val umbrellaFramework: Property<String>
+
+    /** Output of `xcodebuild -version`, so that a cached build of another Xcode (and Swift compiler) isn't reused. */
+    @get:Input
+    abstract val xcodeVersion: Property<String>
+
+    /**
+     * Whether to strip debug symbols from the framework binaries. They only reference object files in
+     * [derivedDataDirectory], which are missing when the frameworks are restored from the build cache, so only stripped
+     * frameworks are cached. Without debug symbols it is not possible to step into the Datadog iOS SDK.
+     */
+    @get:Input
+    abstract val stripDebugSymbols: Property<Boolean>
 
     @get:Internal
     abstract val clonedSourcePackagesDirectory: DirectoryProperty
@@ -171,6 +187,11 @@ abstract class BuildDatadogSpmFrameworksTask @Inject constructor(
                 listOf("libtool", "-static", "-no_warning_for_no_symbols", "-o", binary.absolutePath) +
                     objectFiles.map { it.absolutePath }
             )
+        }
+        if (stripDebugSymbols.get()) {
+            execOperations.exec {
+                commandLine("strip", "-S", binary.absolutePath)
+            }
         }
     }
 

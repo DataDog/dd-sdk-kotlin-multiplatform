@@ -35,8 +35,6 @@ abstract class DatadogNativeFrameworkSpec @Inject constructor(
 }
 
 abstract class DatadogFrameworksExtension @Inject constructor(objects: ObjectFactory) {
-    val rootBuildTaskName: Property<String> = objects.property<String>()
-        .convention(DatadogSpmBuildPlugin.BUILD_FRAMEWORKS_TASK_NAME)
     val umbrellaFramework: Property<String> = objects.property<String>()
         .convention(DatadogSpmBuildPlugin.SYNTHETIC_TARGET_NAME)
     val extraFrameworks: ListProperty<String> = objects.listProperty<String>()

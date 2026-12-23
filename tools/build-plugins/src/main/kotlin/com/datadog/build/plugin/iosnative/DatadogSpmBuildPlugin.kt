@@ -51,14 +51,29 @@ class DatadogSpmBuildPlugin : Plugin<Project> {
             outputs.dir(clonedSourcePackagesDir)
         }
 
+        val xcodeVersion = target.providers.exec {
+            commandLine("xcodebuild", "-version")
+        }.standardOutput.asText.map { it.trim() }
+        // These variables can change the xcodebuild output, but are not reflected in the task inputs
+        val xcodeOverrides = listOf("XCODE_XCCONFIG_FILE", "TOOLCHAINS")
+            .map { target.providers.environmentVariable(it) }
+        val isCi = target.providers.environmentVariable("CI").map { it.toBoolean() }.orElse(false)
+
         fun registerSpmBuildTask(
-            taskName: String,
             products: ListProperty<String>,
             sdk: String,
             destination: String,
             outputSubdirectory: String
-        ) = target.tasks.register<BuildDatadogSpmFrameworksTask>(taskName) {
+        ) = target.tasks.register<BuildDatadogSpmFrameworksTask>(sliceBuildTaskName(outputSubdirectory)) {
             dependsOn(resolveDatadogPackage)
+            this.xcodeVersion.set(xcodeVersion)
+            stripDebugSymbols.set(isCi)
+            outputs.doNotCacheIf("Xcode build settings or toolchain are overridden by the environment") {
+                xcodeOverrides.any { it.isPresent }
+            }
+            outputs.doNotCacheIf("Debug symbols reference object files that are not cached") {
+                !stripDebugSymbols.get()
+            }
             packageManifest.set(packageDir.map { it.file("Package.swift") })
             packageResolvedFile.set(packageDir.map { it.file("Package.resolved") })
             clonedSourcePackagesDirectory.set(clonedSourcePackagesDir)
@@ -72,7 +87,6 @@ class DatadogSpmBuildPlugin : Plugin<Project> {
         }
 
         val buildDatadogIosDeviceFrameworks = registerSpmBuildTask(
-            taskName = "buildDatadogIosDeviceFrameworks",
             products = extension.iosProducts,
             sdk = "iphoneos",
             destination = "generic/platform=iOS",
@@ -80,7 +94,6 @@ class DatadogSpmBuildPlugin : Plugin<Project> {
         )
 
         val buildDatadogIosSimulatorFrameworks = registerSpmBuildTask(
-            taskName = "buildDatadogIosSimulatorFrameworks",
             products = extension.iosProducts,
             sdk = "iphonesimulator",
             destination = "generic/platform=iOS Simulator",
@@ -88,7 +101,6 @@ class DatadogSpmBuildPlugin : Plugin<Project> {
         )
 
         val buildDatadogTvosDeviceFrameworks = registerSpmBuildTask(
-            taskName = "buildDatadogTvosDeviceFrameworks",
             products = extension.tvosProducts,
             sdk = "appletvos",
             destination = "generic/platform=tvOS",
@@ -96,7 +108,6 @@ class DatadogSpmBuildPlugin : Plugin<Project> {
         )
 
         val buildDatadogTvosSimulatorFrameworks = registerSpmBuildTask(
-            taskName = "buildDatadogTvosSimulatorFrameworks",
             products = extension.tvosProducts,
             sdk = "appletvsimulator",
             destination = "generic/platform=tvOS Simulator",
@@ -128,5 +139,14 @@ class DatadogSpmBuildPlugin : Plugin<Project> {
         const val IOS_SIMULATOR_SLICE = "ios-simulator"
         const val TVOS_DEVICE_SLICE = "tvos-device"
         const val TVOS_SIMULATOR_SLICE = "tvos-simulator"
+
+        /** Name of the root project task building the frameworks of a single slice (e.g. [IOS_SIMULATOR_SLICE]). */
+        fun sliceBuildTaskName(slice: String): String = when (slice) {
+            IOS_DEVICE_SLICE -> "buildDatadogIosDeviceFrameworks"
+            IOS_SIMULATOR_SLICE -> "buildDatadogIosSimulatorFrameworks"
+            TVOS_DEVICE_SLICE -> "buildDatadogTvosDeviceFrameworks"
+            TVOS_SIMULATOR_SLICE -> "buildDatadogTvosSimulatorFrameworks"
+            else -> error("Unknown Datadog frameworks slice: $slice")
+        }
     }
 }
